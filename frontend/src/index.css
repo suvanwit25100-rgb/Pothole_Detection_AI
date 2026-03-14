@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Government Theme Colors */
+  --primary-blue: #0A3663; /* Deep navy blue, typical for gov portals */
+  --secondary-blue: #1C5A9A;
+  --accent-orange: #F37021; /* Saffron/Orange accent */
+  --accent-green: #008D36; /* Indian Green accent */
+  
+  --bg-light: #F4F7F6;
+  --bg-white: #FFFFFF;
+  --text-dark: #2C3E50;
+  --text-muted: #596D80;
+  --border-color: #E2E8F0;
+  
+  /* Status Colors */
+  --status-high: #D32F2F;
+  --status-medium: #F57C00;
+  --status-low: #388E3C;
+  --status-resolved: #1976D2;
+
+  /* Typography */
+  --font-base: 'Inter', sans-serif;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Auth Background Styles */
+.auth-bg {
+  background-image: url('/auth-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.auth-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(244, 247, 246, 0.20); /* Reduced opacity for clearer image */
+  z-index: 0;
+}
+
+.auth-bg > div, 
+.auth-bg > header, 
+.auth-bg > footer {
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Common Classes */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px; /* Slightly sharper corners for formal look */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: var(--font-base);
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #d65c15;
+}
+
+.btn-secondary {
+  background-color: var(--primary-blue);
+  color: white;
+}
+.btn-secondary:hover {
+  background-color: var(--secondary-blue);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--primary-blue);
+  color: var(--primary-blue);
+}
+.btn-outline:hover {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+.card {
+  background: var(--bg-white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+}
+
+/* Layouts */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.portal-header {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid var(--accent-orange);
+}
+
+.portal-header .logo-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.portal-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.portal-header p {
+  font-size: 0.8rem;
+  color: #B0C4DE;
+}
+
+.dashboard-layout {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-white);
+  border-right: 1px solid var(--border-color);
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 2rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.nav-item:hover, .nav-item.active {
+  background-color: #E8F0FE;
+  color: var(--primary-blue);
+  border-left: 4px solid var(--primary-blue);
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: var(--bg-light);
+}
+
+/* Landing Page */
+.hero {
+  background: transparent;
+  background-size: cover;
+  background-position: center;
+  color: var(--primary-blue);
+  padding: 4rem 2rem;
+  text-align: center;
+  border-bottom: 6px solid var(--accent-orange);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  color: var(--text-dark);
+}
+
+.login-card {
+  max-width: 400px;
+  margin: 2rem auto;
+  text-align: left;
+}
+.login-card h2 {
+  color: var(--primary-blue);
+  border-bottom: 2px solid var(--accent-orange);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+/* Tables */
+.gov-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.gov-table th, .gov-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+.gov-table th {
+  background-color: var(--primary-blue);
+  color: white;
+  font-weight: 600;
+}
+.gov-table tr:hover {
+  background-color: #F8FAFC;
+}
+
+/* Badge */
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+}
+.badge.high { background-color: var(--status-high); }
+.badge.medium { background-color: var(--status-medium); }
+.badge.low { background-color: var(--status-low); }
+.badge.resolved { background-color: var(--status-resolved); }
+
+/* Uploader */
+.uploader-area {
+  border: 2px dashed var(--primary-blue);
+  background-color: #F8FAFC;
+  padding: 3rem;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-muted);
+}
+.uploader-area:hover {
+  border-color: var(--accent-orange);
+  background-color: #FEF6F0;
+}
+
+/* Results grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.map-container {
+  height: 400px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
