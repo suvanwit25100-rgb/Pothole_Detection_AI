@@ -130,6 +130,23 @@ class AdminAction(Base):
     complaint = relationship("Complaint", back_populates="admin_actions")
 
 
+class Notification(Base):
+    __tablename__ = "notifications"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    title = Column(String(255), nullable=False)
+    message = Column(Text, nullable=False)
+    type = Column(String(50), default="info")  # info, success, warning, error
+    is_read = Column(Integer, default=0) # 0 for unread, 1 for read
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    user = relationship("User", back_populates="notifications")
+
+
+# --- Relationships Update ---
+User.notifications = relationship("Notification", back_populates="user")
+
+
 # --- DB Dependency ---
 def get_db():
     db = SessionLocal()

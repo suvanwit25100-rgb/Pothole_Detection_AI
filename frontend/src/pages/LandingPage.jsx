@@ -10,6 +10,7 @@ const LandingPage = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showIntro, setShowIntro] = useState(true);
+  const [loginMode, setLoginMode] = useState('citizen'); // 'citizen' or 'admin'
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -68,9 +69,39 @@ const LandingPage = () => {
 
       <div style={{ padding: '4rem 2rem', flex: 1, backgroundColor: 'transparent' }}>
         <div className="login-card card animate-fade" style={{ animationDelay: '0.2s' }}>
+          {/* Login Mode Toggle */}
+          <div style={{ display: 'flex', marginBottom: '1.5rem', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+            <button 
+              type="button"
+              onClick={() => { setLoginMode('citizen'); setError(''); }}
+              style={{
+                flex: 1, padding: '0.75rem', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem',
+                backgroundColor: loginMode === 'citizen' ? 'var(--primary-blue)' : '#f7fafc',
+                color: loginMode === 'citizen' ? 'white' : '#4a5568',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              Citizen Login
+            </button>
+            <button 
+              type="button"
+              onClick={() => { setLoginMode('admin'); setError(''); }}
+              style={{
+                flex: 1, padding: '0.75rem', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem',
+                backgroundColor: loginMode === 'admin' ? '#1a365d' : '#f7fafc',
+                color: loginMode === 'admin' ? 'white' : '#4a5568',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              Admin Login
+            </button>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-            <LogIn size={24} color="var(--primary-blue)" />
-            <h2 style={{ marginBottom: 0, borderBottom: 'none' }}>Authorized Login</h2>
+            <LogIn size={24} color={loginMode === 'admin' ? '#1a365d' : 'var(--primary-blue)'} />
+            <h2 style={{ marginBottom: 0, borderBottom: 'none' }}>
+              {loginMode === 'admin' ? 'Administrative Access' : 'Authorized Login'}
+            </h2>
           </div>
           
           {error && (
@@ -81,15 +112,18 @@ const LandingPage = () => {
 
           <form onSubmit={handleLogin}>
             <div className="form-group">
-              <label>Official Email or Citizen ID</label>
-              <input type="email" name="email" placeholder="user@example.com" required onChange={handleChange} />
+              <label>{loginMode === 'admin' ? 'Administrative Email' : 'Official Email or Citizen ID'}</label>
+              <input type="email" name="email" placeholder={loginMode === 'admin' ? 'admin@chips.gov.in' : 'user@example.com'} required onChange={handleChange} />
             </div>
             <div className="form-group">
-              <label>Secure Password</label>
+              <label>{loginMode === 'admin' ? 'Admin Password' : 'Secure Password'}</label>
               <input type="password" name="password" placeholder="••••••••" required onChange={handleChange} />
             </div>
-            <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }} disabled={loading}>
-              {loading ? 'Authenticating...' : 'Access Portal Dashboard'}
+            <button type="submit" className="btn btn-primary" style={{ 
+              width: '100%', marginTop: '1rem',
+              backgroundColor: loginMode === 'admin' ? '#1a365d' : undefined
+            }} disabled={loading}>
+              {loading ? 'Authenticating...' : loginMode === 'admin' ? 'Access Admin Console' : 'Access Portal Dashboard'}
             </button>
           </form>
           

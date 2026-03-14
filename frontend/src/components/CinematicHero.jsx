@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Target, Scan, ShieldAlert } from 'lucide-react';
+import { Target, Scan, ShieldAlert, ChevronRight } from 'lucide-react';
 
 const CinematicHero = ({ onFinished }) => {
   const [phase, setPhase] = useState('initial'); // initial, zoom, scan, branding, complete
@@ -32,6 +32,7 @@ const CinematicHero = ({ onFinished }) => {
         autoPlay
         muted
         playsInline
+        loop
         className={`cinematic-bg ${phase}`} 
         style={{
           width: '100vw',
@@ -86,6 +87,36 @@ const CinematicHero = ({ onFinished }) => {
             <span>R.A.A.H. DRONE-FETCH [04]</span>
           </div>
         </div>
+
+        {/* Skip Button */}
+        <button 
+          onClick={onFinished}
+          className="skip-btn"
+          style={{
+            position: 'absolute',
+            bottom: '4rem',
+            right: '4rem',
+            background: 'rgba(0,0,0,0.5)',
+            border: '1px solid rgba(255,255,255,0.2)',
+            color: 'white',
+            padding: '0.75rem 1.5rem',
+            borderRadius: '40px',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            fontSize: '0.8rem',
+            fontWeight: 'bold',
+            letterSpacing: '2px',
+            textTransform: 'uppercase',
+            zIndex: 100,
+            pointerEvents: 'auto',
+            backdropFilter: 'blur(10px)',
+            transition: 'all 0.3s ease'
+          }}
+        >
+          Skip Intro <ChevronRight size={16} />
+        </button>
       </div>
 
       <style jsx>{`
@@ -114,6 +145,13 @@ const CinematicHero = ({ onFinished }) => {
         }
         .tactical-ui.zoom, .tactical-ui.scan, .tactical-ui.branding { opacity: 1; }
         .tactical-ui.complete { opacity: 0; }
+
+        .skip-btn:hover {
+          background: rgba(255,255,255,0.1);
+          border-color: var(--primary-blue);
+          transform: translateX(5px);
+          box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
 
         .branding-reveal {
           position: absolute;

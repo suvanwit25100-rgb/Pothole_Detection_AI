@@ -1,6 +1,12 @@
 import os
 from datetime import timedelta
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass  # python-dotenv not installed, rely on OS env vars
+
 # --- Database ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{os.path.join(BASE_DIR, 'pothole_intelligence.db')}")
@@ -28,3 +34,8 @@ COMPLAINT_MERGE_RADIUS_M = 15
 
 # --- PVI Escalation ---
 ESCALATION_DAYS = 7
+
+# --- No external notifications (Using In-App Only) ---
+
+# --- Smart Aggregation & Auto-Escalation ---
+AUTO_ESCALATION_THRESHOLD = 3

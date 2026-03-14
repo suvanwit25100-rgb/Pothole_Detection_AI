@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Government Theme Colors */
-  --primary-blue: #0A3663; /* Deep navy blue, typical for gov portals */
+  /* Default (Light) Theme Variables */
+  --primary-blue: #0A3663;
   --secondary-blue: #1C5A9A;
-  --accent-orange: #F37021; /* Saffron/Orange accent */
-  --accent-green: #008D36; /* Indian Green accent */
+  --accent-orange: #F37021;
+  --accent-green: #008D36;
   
   --bg-light: #F4F7F6;
   --bg-white: #FFFFFF;
@@ -19,13 +19,28 @@
   --status-low: #388E3C;
   --status-resolved: #1976D2;
 
-  /* Typography */
+  /* Typography & Effects */
   --font-base: 'Inter', sans-serif;
-  
-  /* Shadows */
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
   --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
   --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+[data-theme='dark'] {
+  /* Premium Tactical Dark Theme Variables */
+  --primary-blue: #1A365D;
+  --secondary-blue: #2A4365;
+  --accent-orange: #ED8936;
+  --accent-green: #48BB78;
+  
+  --bg-light: #0F172A; /* Slate 900 */
+  --bg-white: #1E293B; /* Slate 800 */
+  --text-dark: #F1F5F9; /* Slate 100 */
+  --text-muted: #94A3B8; /* Slate 400 */
+  --border-color: #334155; /* Slate 700 */
+  
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
 }
 
 * {

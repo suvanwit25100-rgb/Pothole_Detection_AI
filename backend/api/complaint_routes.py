@@ -3,8 +3,9 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 from pydantic import BaseModel
 from typing import Optional
-from database.models import get_db, Complaint, ComplaintStatus, UserRole, AdminAction
+from database.models import get_db, Complaint, ComplaintStatus, UserRole, AdminAction, User, Report
 from auth.dependencies import get_current_user, require_admin
+from notification_service.in_app_notifications import notify_resolution, notify_escalation
 
 router = APIRouter(prefix="/api/complaints", tags=["complaints"])
 
@@ -35,7 +36,10 @@ def list_complaints(db: Session = Depends(get_db), current_user = Depends(get_cu
     if current_user.role in (UserRole.admin, UserRole.superadmin):
         complaints = db.query(Complaint).order_by(Complaint.created_at.desc()).all()
     else:
-        complaints = db.query(Complaint).filter(Complaint.reported_by == current_user.id).all()
+        # Citizen should see any complaint they have contributed a report to
+        complaints = db.query(Complaint).join(Report).filter(
+            Report.user_id == current_user.id
+        ).distinct().order_by(Complaint.created_at.desc()).all()
         
     return [{
         "id": f"PG-COMP-2026-{c.id}",
@@ -72,4 +76,32 @@ def update_complaint(complaint_id: int, update: ComplaintUpdate, db: Session = D
         db.add(action)
         
     db.commit()
-    return {"message": "Complaint updated successfully"}
+
+    # --- Send alerts on status change ---
+    print(f"DEBUG: Status changed to {update.status}. Reported by: {complaint.reported_by}")
+    if update.status in ("resolved", "escalated") and complaint.reported_by:
+        reporter = db.query(User).filter(User.id == complaint.reported_by).first()
+        if reporter:
+            print(f"DEBUG: Attempting to notify {reporter.name}")
+            
+            if update.status == "resolved":
+                # In-App Notification
+                notify_resolution(
+                    db=db,
+                    user_id=reporter.id,
+                    complaint_id=complaint.id,
+                    road_name=complaint.road_name or complaint.location
+                )
+
+            elif update.status == "escalated":
+                # In-App Notification
+                notify_escalation(
+                    db=db,
+                    user_id=reporter.id,
+                    complaint_id=complaint.id,
+                    road_name=complaint.road_name or complaint.location
+                )
+        else:
+            print(f"DEBUG: No reporter found for ID {complaint.reported_by}")
+
+    return {"message": "Complaint updated successfully, citizen notified in-portal"}

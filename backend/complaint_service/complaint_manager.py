@@ -6,7 +6,8 @@ import math
 from datetime import datetime
 from sqlalchemy.orm import Session
 from database.models import Complaint, Pothole, ComplaintStatus, Severity
-from config import COMPLAINT_MERGE_RADIUS_M
+from config import COMPLAINT_MERGE_RADIUS_M, AUTO_ESCALATION_THRESHOLD
+from notification_service.in_app_notifications import notify_auto_escalation
 
 
 def haversine_distance(lat1, lon1, lat2, lon2):
@@ -26,7 +27,7 @@ def haversine_distance(lat1, lon1, lat2, lon2):
 def find_nearby_complaint(db: Session, lat: float, lng: float, radius_m: float = COMPLAINT_MERGE_RADIUS_M):
     """Find an existing complaint within radius of given coordinates."""
     complaints = db.query(Complaint).join(Pothole).filter(
-        Complaint.status.in_([ComplaintStatus.reported, ComplaintStatus.in_review])
+        Complaint.status.in_([ComplaintStatus.reported, ComplaintStatus.in_review, ComplaintStatus.escalated])
     ).all()
 
     for complaint in complaints:
@@ -56,6 +57,21 @@ def create_or_merge_complaint(
         severity_order = {"low": 0, "medium": 1, "high": 2}
         if severity_order.get(pothole.severity.value, 0) > severity_order.get(existing.severity.value, 0):
             existing.severity = pothole.severity
+
+        # --- Smart Auto-Escalation ---
+        if existing.num_reports >= AUTO_ESCALATION_THRESHOLD and existing.status != ComplaintStatus.escalated:
+            print(f"🔥 AUTO-ESCALATION: Complaint {existing.id} reached {existing.num_reports} reports. Upgrading priority.")
+            existing.severity = Severity.high
+            existing.status = ComplaintStatus.escalated
+            
+            # Notify the original reporter (if they exist)
+            if existing.reported_by:
+                notify_auto_escalation(
+                    db=db,
+                    user_id=existing.reported_by,
+                    complaint_id=existing.id,
+                    road_name=existing.road_name or existing.location
+                )
 
         db.commit()
         db.refresh(existing)

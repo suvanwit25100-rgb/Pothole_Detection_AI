@@ -60,7 +60,12 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         raise HTTPException(status_code=401, detail="Invalid email or password")
     
     access_token = create_access_token(data={"sub": str(db_user.id), "role": db_user.role.value})
-    redirect_url = "/portal/dashboard"
+    
+    # Role-based redirect
+    if db_user.role.value in ("admin", "superadmin"):
+        redirect_url = "/portal/admin"
+    else:
+        redirect_url = "/portal/dashboard"
     
     return {
         "access_token": access_token, 
